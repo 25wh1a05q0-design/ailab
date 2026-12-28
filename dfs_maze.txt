@@ -1,0 +1,37 @@
+maze = [
+    [0, 0, 1, 0, 0],
+    [0, 0, 1, 0, 1],
+    [1, 0, 0, 0, 0],
+    [1, 1, 1, 0, 1],
+    [0, 0, 0, 0, 0]
+]
+
+visited = set()
+reward = 10
+total_reward = 0
+
+directions = [(0, 1), (1, 0),
+              (0, -1), (-1, 0)]
+
+def dfs(x, y):
+    global total_reward
+
+    if (0 <= x < 5 and 0 <= y < 5
+        and maze[x][y] == 0
+        and (x, y) not in visited):
+
+        visited.add((x, y))
+        total_reward += reward
+
+        print("Visited:", (x, y),
+              "Reward:", reward)
+
+        for dx, dy in directions:
+            dfs(x + dx, y + dy)
+
+start = (0, 0)
+
+dfs(start[0], start[1])
+
+print("Total cells visited:", len(visited))
+print("Total reward collected:", total_reward)
